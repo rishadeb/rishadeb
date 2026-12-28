@@ -3,1185 +3,819 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rishad Ebrahim | Full-Stack Software Engineer</title>
   <meta name="description"
     content="Rishad Ebrahim is a full-stack software engineer with experience across backend systems, web applications, modernisation, and delivery workflows." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet" />
+  <meta property="og:title" content="Rishad Ebrahim | Full-Stack Software Engineer" />
+  <meta property="og:description"
+    content="Full-stack and backend engineering for the MeerKAT radio telescope, based in Cape Town." />
+  <meta property="og:type" content="profile" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f1bcc0'/%3E%3Cg fill='none' stroke='%231e2750' stroke-width='2.5'%3E%3Cellipse cx='16' cy='16' rx='12' ry='9'/%3E%3Cellipse cx='16' cy='16' rx='6' ry='4'/%3E%3C/g%3E%3C/svg%3E" />
+  <script>
+    // Set the theme before first paint so the page never flashes
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem("theme"); } catch { }
+      const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+    })();
+  </script>
   <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/files/archivo-latin-standard-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+      font-display: swap;
+    }
+
+    /* Colours come from the Karoo sky just after sunset:
+       a pink band sitting on the blue shadow of the Earth. */
     :root {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --surface-2: #f4f5f7;
-      --border: #e4e7ec;
-      --text: #1a202c;
-      --text-secondary: #4a5568;
-      --muted: #718096;
-      --accent: #2563eb;
-      --accent-strong: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --accent-border: #bfdbfe;
-      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
-      --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
-      --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.12);
-      --radius: 14px;
-      --radius-sm: 8px;
-      --max: 1080px;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      color-scheme: light;
+      --dusk: #f1bcc0;
+      --on-dusk: #1e2750;
+      --on-dusk-soft: #39406a;
+      --page: #f6f8fc;
+      --ink: #1e2750;
+      --ink-soft: #4b5579;
+      --rule: #c9d1e3;
+      --accent: #9c2c58;
+      --shadow: #1e2750;
+      --on-shadow: #f7dfe1;
+      --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      --gutter: clamp(20px, 5vw, 72px);
+      --max: 1320px;
     }
 
     [data-theme="dark"] {
-      --bg: #0b0f17;
-      --surface: #111723;
-      --surface-2: #18202f;
-      --border: #243042;
-      --text: #e6eaf2;
-      --text-secondary: #aab4c5;
-      --muted: #7d8aa0;
-      --accent: #60a5fa;
-      --accent-strong: #93c5fd;
-      --accent-soft: rgba(96, 165, 250, 0.1);
-      --accent-border: rgba(96, 165, 250, 0.3);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+      color-scheme: dark;
+      --dusk: #28335f;
+      --on-dusk: #f6cdd0;
+      --on-dusk-soft: #dcc3d0;
+      --page: #171e3a;
+      --ink: #e8ebf6;
+      --ink-soft: #acb5d3;
+      --rule: #3a4570;
+      --accent: #f3a9b4;
+      --shadow: #f1bcc0;
+      --on-shadow: #1e2750;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 84px;
+      scroll-padding-top: 72px;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.65;
+      background: var(--page);
+      color: var(--ink);
+      font: 400 1.0625rem/1.55 var(--font);
       -webkit-font-smoothing: antialiased;
-      transition: background 250ms ease, color 250ms ease;
     }
 
+    h1, h2, h3, h4, p, ul, dl, dd {
+      margin: 0;
+      padding: 0;
+    }
+
+    ul { list-style: none; }
+    h1, h2, h3, h4 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+
     a {
-      color: var(--accent);
-      text-decoration: none;
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover { text-decoration-thickness: 2px; }
+
+    :focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 3px;
     }
 
     ::selection {
       background: var(--accent);
-      color: #fff;
+      color: var(--page);
     }
 
-    .shell {
-      width: min(var(--max), calc(100% - 40px));
-      margin: 0 auto;
+    .wrap {
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
     }
 
-    /* ---------- Header ---------- */
-    .topbar {
+    .skip {
+      position: absolute;
+      left: -999px;
+      z-index: 20;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--page);
+    }
+
+    .skip:focus { left: 8px; top: 8px; }
+
+    /* Header */
+    .bar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      z-index: 10;
+      background: var(--dusk);
+      color: var(--on-dusk);
     }
 
-    .topbar-inner {
-      width: min(var(--max), calc(100% - 40px));
-      margin: 0 auto;
-      min-height: 64px;
+    .bar .wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
+      min-height: 56px;
+      font-size: 0.9375rem;
     }
 
-    .brand {
+    .bar a { text-decoration: none; }
+    .bar a:hover { text-decoration: underline; }
+    .bar .home { font-weight: 650; }
+
+    .bar nav {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      gap: clamp(14px, 2.4vw, 32px);
     }
 
-    .brand-mark {
-      width: 36px;
-      height: 36px;
+    .bar nav a { padding-block: 10px; }
+
+    .theme {
       display: grid;
       place-items: center;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .topnav {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .nav-link {
-      padding: 8px 14px;
-      border-radius: 999px;
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: background 160ms ease, color 160ms ease;
-    }
-
-    .nav-link:hover {
-      background: var(--surface-2);
-      color: var(--text);
-    }
-
-    .theme-toggle {
-      width: 38px;
-      height: 38px;
-      margin-left: 8px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--text-secondary);
+      width: 40px;
+      height: 40px;
+      margin-right: -10px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
       cursor: pointer;
-      font-size: 1rem;
-      transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
     }
 
-    .theme-toggle:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: rotate(15deg);
-    }
+    .theme svg { transition: rotate 300ms ease; }
+    [data-theme="dark"] .theme svg { rotate: 180deg; }
 
-    /* ---------- Hero ---------- */
+    /* Hero */
     .hero {
-      padding: 88px 0 56px;
+      overflow: hidden;
+      background: var(--dusk);
+      color: var(--on-dusk);
     }
 
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border: 1px solid var(--accent-border);
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .kicker .pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
-      animation: pulse 2.2s infinite;
-    }
-
-    @keyframes pulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45);
-      }
-
-      70% {
-        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
-      }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px clamp(24px, 4vw, 64px);
+      padding-block: clamp(28px, 4vw, 56px) clamp(48px, 6vw, 88px);
     }
 
     h1 {
-      margin: 24px 0 0;
-      font-size: clamp(2.6rem, 6vw, 4.2rem);
-      font-weight: 800;
+      padding-top: clamp(48px, 8vw, 128px);
+      font-size: clamp(2.6rem, 6.4vw, 6rem);
+      font-weight: 620;
+      font-stretch: 106%;
+      line-height: 0.98;
       letter-spacing: -0.035em;
-      line-height: 1.05;
     }
 
-    h1 .accent {
-      color: var(--accent);
-    }
-
-    .hero-role {
-      margin: 14px 0 0;
-      font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+    .role {
+      max-width: 30ch;
+      font-size: clamp(1.25rem, 1.9vw, 1.625rem);
       font-weight: 600;
-      color: var(--text-secondary);
-      letter-spacing: -0.01em;
+      line-height: 1.35;
     }
 
-    .hero-summary {
-      margin: 20px 0 0;
+    .summary {
       max-width: 62ch;
-      font-size: 1.06rem;
-      color: var(--text-secondary);
+      color: var(--on-dusk-soft);
     }
 
-    .hero-actions {
+    .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      align-items: center;
+      gap: 12px 28px;
       margin-top: 32px;
     }
 
     .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 0 22px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
+      padding: 13px 22px;
+      background: var(--on-dusk);
+      color: var(--dusk);
       font-weight: 600;
+      text-decoration: none;
+    }
+
+    .button:hover { text-decoration: underline; }
+
+    .textlink {
+      padding: 10px 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
       cursor: pointer;
-      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease,
-        border-color 160ms ease, color 160ms ease;
     }
 
-    .button:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--accent-border);
-    }
+    .textlink:hover { text-decoration-thickness: 2px; }
 
-    .button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
-    }
+    .print-only { display: none; }
 
-    .button.primary:hover {
-      background: var(--accent-strong);
-      border-color: var(--accent-strong);
-    }
-
-    .hero-facts {
+    .facts {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 56px;
+      gap: 20px clamp(20px, 3vw, 48px);
+      padding-block: 22px 30px;
+      border-top: 1px solid currentColor;
     }
 
-    .fact {
-      padding: 20px 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
+    .facts dt {
+      color: var(--on-dusk-soft);
+      font-size: 0.875rem;
     }
 
-    .fact .label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .fact strong {
-      font-size: 0.98rem;
+    .facts dd {
       font-weight: 600;
-      letter-spacing: -0.01em;
+      line-height: 1.35;
     }
 
-    /* ---------- Sections ---------- */
-    .section {
-      padding: 56px 0;
-    }
-
-    .section-head {
-      margin-bottom: 36px;
-    }
-
-    .section-head .index {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
+    /* Sections */
+    .section { padding-block: clamp(64px, 8vw, 120px) 0; }
 
     h2 {
-      margin: 8px 0 0;
-      font-size: clamp(1.7rem, 3.4vw, 2.3rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 620;
+      font-stretch: 106%;
+      line-height: 1.05;
+      letter-spacing: -0.028em;
     }
 
-    .section-head p {
-      margin: 14px 0 0;
-      max-width: 64ch;
-      color: var(--text-secondary);
+    .intro {
+      max-width: 62ch;
+      margin-top: 14px;
+      color: var(--ink-soft);
     }
 
-    /* ---------- Skills ---------- */
-    .skills-grid {
+    /* Experience */
+    .job-now {
+      margin-top: clamp(32px, 4vw, 56px);
+      padding-top: 24px;
+      border-top: 3px solid var(--ink);
+    }
+
+    .job h3 {
+      font-size: 1.375rem;
+      font-weight: 650;
+      line-height: 1.25;
+      letter-spacing: -0.012em;
+    }
+
+    .job-now h3 { font-size: clamp(1.6rem, 2.6vw, 2.125rem); }
+
+    .org { margin-top: 4px; font-weight: 600; }
+    .when { color: var(--ink-soft); }
+
+    .blurb {
+      max-width: 62ch;
+      margin-top: 14px;
+      color: var(--ink-soft);
+    }
+
+    .job-now-head {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      column-gap: clamp(24px, 4vw, 64px);
     }
 
-    .skill-card {
-      padding: 26px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
-    }
+    .job-now-head .blurb { margin-top: 4px; font-size: 1.1875rem; color: var(--ink); }
 
-    .skill-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--accent-border);
-    }
-
-    .skill-card .icon {
-      width: 42px;
-      height: 42px;
+    .themes {
       display: grid;
-      place-items: center;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px clamp(24px, 4vw, 64px);
+      margin-top: 40px;
+    }
+
+    .themes h4 {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
       color: var(--accent);
-      margin-bottom: 16px;
+      font-size: 1.0625rem;
+      font-weight: 650;
     }
 
-    .skill-card h3 {
-      margin: 0;
-      font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
+    .points li { margin-top: 12px; }
 
-    .skill-card p {
-      margin: 8px 0 14px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
-    }
-
-    .chip:hover {
-      border-color: var(--accent-border);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* ---------- Experience timeline ---------- */
-    .timeline {
-      position: relative;
+    .earlier {
       display: grid;
-      gap: 28px;
-      padding-left: 28px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px clamp(24px, 4vw, 64px);
+      margin-top: clamp(48px, 6vw, 80px);
     }
 
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: 8px;
-      bottom: 8px;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--accent), var(--border));
-      border-radius: 2px;
+    .earlier .job {
+      padding-top: 20px;
+      border-top: 1px solid var(--ink);
     }
 
-    .job {
-      position: relative;
-      padding: 28px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      transition: box-shadow 200ms ease, border-color 200ms ease;
-    }
+    .earlier .points { margin-top: 18px; }
 
-    .job:hover {
-      box-shadow: var(--shadow-md);
-      border-color: var(--accent-border);
-    }
+    details { margin-top: 16px; }
 
-    .job::before {
-      content: "";
-      position: absolute;
-      left: -28px;
-      top: 36px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 3px solid var(--accent);
-      transform: translateX(-50%);
-      box-shadow: 0 0 0 4px var(--bg);
-    }
-
-    .job-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px 20px;
-    }
-
-    .job-head h3 {
-      margin: 0;
-      font-size: 1.18rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-
-    .job-meta {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .job-org {
-      margin: 6px 0 0;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .job-blurb {
-      margin: 12px 0 0;
-      color: var(--text-secondary);
-      font-size: 0.96rem;
-      max-width: 70ch;
-    }
-
-    .job-bullets {
-      margin: 16px 0 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 9px;
-    }
-
-    .job-bullets li {
-      position: relative;
-      padding-left: 22px;
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-    }
-
-    .job-bullets li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.58em;
-      width: 7px;
-      height: 7px;
-      border-radius: 2px;
-      background: var(--accent);
-      opacity: 0.75;
-    }
-
-    .job-bullets li.is-hidden {
-      display: none;
-    }
-
-    .expand-toggle {
-      margin-top: 16px;
-      padding: 8px 16px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--accent);
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 160ms ease, border-color 160ms ease;
-    }
-
-    .expand-toggle:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-    }
-
-    /* ---------- Education ---------- */
-    .edu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .edu-card {
-      padding: 26px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
-    }
-
-    .edu-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--accent-border);
-    }
-
-    .edu-card .year {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .edu-card h3 {
-      margin: 10px 0 0;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.4;
-    }
-
-    .edu-card p {
-      margin: 8px 0 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .badge {
+    summary {
       display: inline-block;
-      margin-top: 12px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      padding-block: 6px;
       color: var(--accent);
-      font-size: 0.76rem;
       font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+      cursor: pointer;
+      list-style: none;
     }
 
-    /* ---------- Contact ---------- */
-    .contact-card {
-      padding: clamp(32px, 6vw, 56px);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: var(--shadow-lg);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
+    summary::-webkit-details-marker { display: none; }
+    summary:hover { text-decoration-thickness: 2px; }
+    details .less, details[open] .more { display: none; }
+    details[open] .less { display: inline; }
+    details .points { margin-top: 0; }
+
+    /* Skills */
+    .stack { margin-top: clamp(28px, 3vw, 44px); }
+
+    .stack > div {
+      display: grid;
+      grid-template-columns: 25% minmax(0, 1fr);
+      padding-block: 22px 26px;
+      border-top: 1px solid var(--rule);
     }
 
-    .contact-card::before {
-      content: "";
-      position: absolute;
-      top: -120px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 480px;
-      height: 240px;
-      background: radial-gradient(closest-side, var(--accent-soft), transparent);
-      pointer-events: none;
-    }
+    .stack h3 { padding-top: 0.45em; font-size: 1.0625rem; font-weight: 650; }
 
-    .contact-card h2 {
-      position: relative;
-    }
-
-    .contact-card p {
-      position: relative;
-      margin: 14px auto 0;
-      max-width: 52ch;
-      color: var(--text-secondary);
-    }
-
-    .contact-actions {
-      position: relative;
+    .tools {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 28px;
+      column-gap: 0.9em;
+      font-size: clamp(1.375rem, 2.7vw, 2.125rem);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.018em;
     }
 
-    footer {
-      padding: 32px 0 40px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
+    .stack p { max-width: 66ch; margin-top: 8px; color: var(--ink-soft); }
+
+    /* Education */
+    .edu { margin-top: clamp(28px, 3vw, 44px); }
+
+    .edu li {
+      display: grid;
+      grid-template-columns: 25% minmax(0, 1fr) 20%;
+      align-items: baseline;
+      padding-block: 20px;
+      border-top: 1px solid var(--rule);
     }
 
-    /* ---------- Reveal animation ---------- */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    .edu h3 { font-size: 1.25rem; font-weight: 650; line-height: 1.3; }
+    .edu p, .edu .years { color: var(--ink-soft); }
+    .edu .years { font-variant-numeric: tabular-nums; }
+    .edu .honour { font-weight: 600; }
+
+    /* Contact */
+    .contact {
+      margin-top: clamp(72px, 9vw, 136px);
+      padding-block: clamp(56px, 7vw, 104px) 28px;
+      background: var(--shadow);
+      color: var(--on-shadow);
     }
 
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
+    .contact .intro { color: inherit; }
+
+    .email {
+      display: inline-block;
+      margin-top: clamp(28px, 4vw, 52px);
+      font-size: clamp(1.25rem, 5vw, 4rem);
+      font-weight: 620;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
     }
 
-    .delay-1 { transition-delay: 80ms; }
-    .delay-2 { transition-delay: 160ms; }
-    .delay-3 { transition-delay: 240ms; }
+    .contact .actions { margin-top: 20px; }
+
+    .foot {
+      margin-top: clamp(56px, 7vw, 104px);
+      font-size: 0.875rem;
+    }
+
+    /* Smaller screens */
+    @media screen and (max-width: 860px) {
+      .hero-grid, .job-now-head, .themes, .earlier { grid-template-columns: minmax(0, 1fr); }
+      .job-now-head .blurb { margin-top: 16px; }
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stack > div, .edu li { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+      .stack h3 { padding-top: 0; }
+    }
+
+    @media screen and (max-width: 560px) {
+      h1 { font-size: min(2.6rem, 10.6vw); }
+      .bar .home { display: none; }
+      .bar nav { flex: 1; justify-content: space-between; gap: 6px; }
+      .bar .wrap { font-size: clamp(0.8125rem, 3.9vw, 0.9375rem); }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-
-      .kicker .pulse { animation: none; }
+      .theme svg { transition: none; }
     }
 
-    /* ---------- Print ---------- */
+    /* Print and PDF: a plain, dense résumé */
     @media print {
-      @page {
-        margin: 0.55in;
+      @page { size: A4; margin: 13mm 15mm; }
+
+      :root, [data-theme="dark"] {
+        color-scheme: light;
+        --dusk: #fff; --on-dusk: #000; --on-dusk-soft: #333;
+        --page: #fff; --ink: #000; --ink-soft: #333; --rule: #bbb;
+        --accent: #000; --shadow: #fff; --on-shadow: #000;
       }
 
-      :root,
-      [data-theme="dark"] {
-        --bg: #fff;
-        --surface: #fff;
-        --surface-2: #fff;
-        --border: #d0d5dd;
-        --text: #000;
-        --text-secondary: #222;
-        --muted: #444;
-        --accent: #000;
-        --accent-soft: #fff;
-        --accent-border: #d0d5dd;
-      }
-
-      body {
-        font-size: 10.5pt;
-      }
-
-      .topbar,
-      .theme-toggle,
-      .hero-actions,
-      .expand-toggle,
-      .contact-actions .button.primary,
-      footer .made-with {
-        display: none !important;
-      }
-
-      .hero {
-        padding: 0 0 24px;
-      }
-
-      .section {
-        padding: 18px 0;
-      }
-
-      .job-bullets li.is-hidden {
-        display: list-item !important;
-      }
-
-      .fact,
-      .skill-card,
-      .job,
-      .edu-card,
-      .contact-card {
-        box-shadow: none !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      .timeline {
-        padding-left: 0;
-      }
-
-      .timeline::before,
-      .job::before,
-      .contact-card::before {
-        display: none !important;
-      }
-
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-
-      .contact-card {
-        text-align: left;
-      }
-
-      .contact-actions {
-        justify-content: flex-start;
-      }
-    }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 900px) {
-      .hero-facts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .edu-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .topnav .nav-link {
-        padding: 8px 10px;
-        font-size: 0.86rem;
-      }
-
-      .hero {
-        padding: 56px 0 40px;
-      }
-
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .timeline {
-        padding-left: 22px;
-      }
-
-      .job::before {
-        left: -22px;
-      }
-
-      .job,
-      .skill-card,
-      .edu-card {
-        padding: 20px;
-      }
-
-      .job-meta {
-        white-space: normal;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .hero-facts {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-actions .button {
-        flex: 1 1 100%;
-      }
+      body { font-size: 9.5pt; line-height: 1.38; }
+      .bar, .actions, .skip, summary, .foot, .intro { display: none !important; }
+      .wrap { max-width: none; padding: 0; }
+      .hero-grid { display: block; padding: 0 0 8pt; }
+      h1 { padding: 0; font-size: 21pt; }
+      .role { max-width: none; margin-top: 6pt; font-size: 11pt; }
+      .summary { max-width: none; margin-top: 3pt; }
+      .facts { grid-template-columns: repeat(4, 1fr); gap: 10pt; padding: 6pt 0 0; }
+      .facts dt { font-size: 8pt; }
+      .section { padding-top: 14pt; }
+      h2 { font-size: 14pt; break-after: avoid; }
+      h3, h4, .org, .when { break-after: avoid; }
+      .job h3, .job-now h3 { font-size: 11.5pt; }
+      .job-now { margin-top: 6pt; padding-top: 6pt; border-top-width: 1pt; }
+      .job-now-head { display: block; }
+      .job-now-head .blurb, .blurb { max-width: none; margin-top: 3pt; font-size: inherit; }
+      .themes { grid-template-columns: 1fr 1fr; gap: 9pt 18pt; margin-top: 8pt; }
+      .themes h4 { padding-bottom: 2pt; font-size: 9.5pt; }
+      .points li { margin-top: 3pt; break-inside: avoid; }
+      .earlier { grid-template-columns: 1fr 1fr; gap: 18pt; margin-top: 12pt; }
+      .earlier .job { padding-top: 6pt; }
+      .earlier .points { margin-top: 4pt; }
+      details { margin: 0; }
+      details::details-content { content-visibility: visible; display: block; }
+      .stack, .edu { margin-top: 5pt; }
+      .stack > div { padding: 4pt 0; break-inside: avoid; }
+      .stack h3 { padding: 0; font-size: 9.5pt; }
+      .stack p { display: none; }
+      .tools { font-size: 9.5pt; letter-spacing: 0; }
+      .edu li { padding: 4pt 0; break-inside: avoid; }
+      .edu h3 { font-size: 9.5pt; }
+      .contact { display: none; }
+      .print-only { display: block; margin-top: 2pt; }
     }
   </style>
 </head>
 
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#top" aria-label="Back to top">
-        <span class="brand-mark">RE</span>
-        <span>Rishad Ebrahim</span>
-      </a>
-      <nav class="topnav" aria-label="Section links">
-        <a class="nav-link" href="#skills">Skills</a>
-        <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#education">Education</a>
-        <a class="nav-link" href="#contact">Contact</a>
-        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle dark mode">
-          <span id="theme-icon" aria-hidden="true">◐</span>
+  <a class="skip" href="#experience">Skip to experience</a>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="home" href="#top">Rishad Ebrahim</a>
+      <nav aria-label="Sections">
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+        <button class="theme" type="button" id="theme" aria-label="Switch to dark theme">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor" />
+          </svg>
         </button>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
-    <section class="hero shell">
-      <span class="kicker reveal is-visible"><span class="pulse" aria-hidden="true"></span>Software Engineer ·
-        Cape Town, ZA</span>
-      <h1 class="reveal is-visible">Hi, I'm <span class="accent">Rishad Ebrahim</span>.<br />
-        I build reliable full&#8209;stack software.</h1>
-      <p class="hero-role reveal is-visible delay-1">Full-Stack Software Engineer at SARAO — the MeerKAT Radio
-        Telescope</p>
-      <p class="hero-summary reveal is-visible delay-1">
-        I work across backend systems, web applications, internal tools, platform modernisation, and DevOps.
-        My background includes scientific infrastructure, but my core strength is building dependable software
-        products and services that transfer well across industries.
-      </p>
-      <div class="hero-actions reveal is-visible delay-2">
-        <a class="button primary" href="mailto:rishadm.ebrahim@gmail.com">Get in touch</a>
-        <a class="button" href="https://www.linkedin.com/in/rishad-ebrahim-818b88138" target="_blank"
-          rel="noopener">LinkedIn</a>
-        <button class="button" type="button" id="print-page">Download résumé (PDF)</button>
-      </div>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Hi, I’m Rishad&nbsp;Ebrahim.</h1>
+        <div class="hero-grid">
+          <div>
+            <p class="role">Full-Stack Software Engineer at SARAO, home of the MeerKAT radio telescope</p>
+            <p class="print-only">rishadm.ebrahim@gmail.com, linkedin.com/in/rishad-ebrahim-818b88138, Cape Town</p>
+          </div>
+          <div>
+            <p class="summary">I work across backend systems, web applications, internal tools, platform modernisation,
+              and DevOps. My background includes scientific infrastructure, but my core strength is building dependable
+              software products and services that transfer well across industries.</p>
+            <div class="actions">
+              <a class="button" href="mailto:rishadm.ebrahim@gmail.com">Email me</a>
+              <a class="textlink" href="https://www.linkedin.com/in/rishad-ebrahim-818b88138" target="_blank"
+                rel="noopener">LinkedIn</a>
+              <button class="textlink" type="button" id="print">Save résumé as PDF</button>
+            </div>
+          </div>
+        </div>
 
-      <div class="hero-facts reveal is-visible delay-3">
-        <div class="fact">
-          <span class="label">Experience</span>
-          <strong>8+ years in engineering</strong>
-        </div>
-        <div class="fact">
-          <span class="label">Focus</span>
-          <strong>Full-stack &amp; backend systems</strong>
-        </div>
-        <div class="fact">
-          <span class="label">Domain</span>
-          <strong>High-reliability sci-infrastructure</strong>
-        </div>
-        <div class="fact">
-          <span class="label">Strength</span>
-          <strong>Modernising legacy platforms</strong>
-        </div>
+        <dl class="facts">
+          <div>
+            <dt>Experience</dt>
+            <dd>8+ years in engineering</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Full-stack and backend systems</dd>
+          </div>
+          <div>
+            <dt>Domain</dt>
+            <dd>High-reliability scientific infrastructure</dd>
+          </div>
+          <div>
+            <dt>Strength</dt>
+            <dd>Modernising legacy platforms</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <!-- Skills -->
-    <section class="section shell" id="skills">
-      <div class="section-head reveal">
-        <span class="index">01 — Skills</span>
-        <h2>Tech stack &amp; tooling</h2>
-        <p>Hands-on across the stack — from APIs and data systems to user-facing web apps and the infrastructure
-          that ships them.</p>
-      </div>
+    <section class="section wrap" id="experience">
+      <h2>Where I’ve worked</h2>
+      <p class="intro">Backend engineering, frontend development, systems integration, internal tooling, and
+        modernisation work across long-lived software platforms.</p>
 
-      <div class="skills-grid">
-        <article class="skill-card reveal">
-          <div class="icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
-          </div>
-          <h3>Languages</h3>
-          <p>Used across backend services, internal tools, desktop applications, and full-stack product work.</p>
-          <div class="chips">
-            <span class="chip">Python</span>
-            <span class="chip">C#</span>
-            <span class="chip">C++</span>
-            <span class="chip">TypeScript</span>
-            <span class="chip">JavaScript</span>
-          </div>
-        </article>
-
-        <article class="skill-card reveal delay-1">
-          <div class="icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
-              </path>
-            </svg>
-          </div>
-          <h3>Web &amp; APIs</h3>
-          <p>Building APIs, admin surfaces, operational interfaces, and modern web applications.</p>
-          <div class="chips">
-            <span class="chip">FastAPI</span>
-            <span class="chip">Tornado</span>
-            <span class="chip">Angular</span>
-            <span class="chip">AngularJS</span>
-            <span class="chip">React</span>
-            <span class="chip">Next.js</span>
-          </div>
-        </article>
-
-        <article class="skill-card reveal delay-1">
-          <div class="icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-            </svg>
-          </div>
-          <h3>Data &amp; Messaging</h3>
-          <p>Applied in backend services, data-heavy workflows, messaging pipelines, and production support tooling.</p>
-          <div class="chips">
-            <span class="chip">PostgreSQL</span>
-            <span class="chip">MariaDB</span>
-            <span class="chip">NATS</span>
-          </div>
-        </article>
-
-        <article class="skill-card reveal delay-2">
-          <div class="icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-            </svg>
-          </div>
-          <h3>Infrastructure &amp; DevOps</h3>
-          <p>Containerised applications, CI/CD pipelines, and delivery workflows across modern and legacy systems.</p>
-          <div class="chips">
-            <span class="chip">Docker</span>
-            <span class="chip">Kubernetes</span>
-            <span class="chip">Jenkins</span>
-            <span class="chip">OpenStack</span>
-            <span class="chip">GitHub Actions</span>
-            <span class="chip">Git</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section class="section shell" id="experience">
-      <div class="section-head reveal">
-        <span class="index">02 — Experience</span>
-        <h2>Where I've worked</h2>
-        <p>Backend engineering, frontend development, systems integration, internal tooling, and modernisation work
-          across long-lived software platforms.</p>
-      </div>
-
-      <div class="timeline">
-        <article class="job reveal">
-          <div class="job-head">
+      <article class="job job-now">
+        <div class="job-now-head">
+          <div>
             <h3>Software Engineer</h3>
-            <span class="job-meta">Jan 2021 — Present · Cape Town</span>
+            <p class="org">South African Radio Astronomy Observatory (SARAO)</p>
+            <p class="when">January 2021 to present, Cape Town</p>
           </div>
-          <p class="job-org">SARAO — South African Radio Astronomy Observatory</p>
-          <p class="job-blurb">Full-stack and backend engineering across operational systems, internal tools, modern
-            web applications, and platform upgrades for the MeerKAT radio telescope.</p>
-          <ul class="job-bullets" data-expandable>
-            <li>Develop and maintain control and monitoring software for the MeerKAT radio telescope.</li>
-            <li>Developed and deployed software for MeerKAT's next-generation correlator beamformer.</li>
-            <li>Built a real-time sensor flagging system using PostgreSQL, NATS, Tornado, and AngularJS to support
-              operational monitoring.</li>
-            <li>Contributed to an in-house visitor management system with client and admin interfaces using Next.js,
-              TypeScript, FastAPI, and PostgreSQL.</li>
-            <li>Improved telescope sensor archive performance by implementing a two-tier architecture for short- and
-              long-term data storage and retrieval.</li>
-            <li>Ported critical telescope control software from Python 2 to Python 3, improving long-term
-              maintainability and compatibility.</li>
-            <li class="is-hidden">Designed a migration strategy and workflow for moving AngularJS to Angular using Web
-              Components to support phased modernisation of the Telescope Operator GUI.</li>
-            <li class="is-hidden">Developed software simulators for telescope system devices to support testing,
-              validation, and control software development.</li>
-            <li class="is-hidden">Resolved critical interface issues in Dish Control and Monitoring software, enabling
-              integration and verification activities on MeerKAT extension dishes.</li>
-            <li class="is-hidden">Improved stability of a legacy .NET WinForms telescope operator application by
-              resolving memory leaks and multithreading issues.</li>
-            <li class="is-hidden">Implemented reporting capabilities in telescope operator software used for
-              operational workflows.</li>
-            <li class="is-hidden">Containerised legacy applications and supported CI/CD setup using Jenkins, GitLab,
-              and GitHub Actions.</li>
-            <li class="is-hidden">Contributed to an OpenStack-based private cloud as part of an internal innovation
-              challenge.</li>
-          </ul>
-          <button class="expand-toggle" type="button" aria-expanded="false">Show all highlights</button>
-        </article>
+          <p class="blurb">Full-stack and backend engineering across operational systems, internal tools, modern web
+            applications, and platform upgrades for the MeerKAT radio telescope.</p>
+        </div>
 
-        <article class="job reveal">
-          <div class="job-head">
-            <h3>Junior RF Technician</h3>
-            <span class="job-meta">Jan 2018 — Dec 2020 · Cape Town</span>
-          </div>
-          <p class="job-org">SARAO — South African Radio Astronomy Observatory</p>
-          <p class="job-blurb">Automation, documentation, test support, and RF system integration work that built a
-            strong systems foundation.</p>
-          <ul class="job-bullets" data-expandable>
+        <div class="themes">
+          <section>
+            <h4>Telescope control</h4>
+            <ul class="points">
+              <li>Develop and maintain control and monitoring software for the MeerKAT radio telescope.</li>
+              <li>Developed and deployed software for MeerKAT’s next-generation correlator beamformer.</li>
+              <li>Developed software simulators for telescope system devices to support testing, validation, and control
+                software development.</li>
+              <li>Resolved critical interface issues in Dish Control and Monitoring software, enabling integration and
+                verification activities on MeerKAT extension dishes.</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Modernisation</h4>
+            <ul class="points">
+              <li>Ported critical telescope control software from Python 2 to Python 3, improving long-term
+                maintainability and compatibility.</li>
+              <li>Designed a migration strategy and workflow for moving AngularJS to Angular using Web Components to
+                support phased modernisation of the Telescope Operator GUI.</li>
+              <li>Improved stability of a legacy .NET WinForms telescope operator application by resolving memory leaks
+                and multithreading issues.</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Web applications and operator tools</h4>
+            <ul class="points">
+              <li>Built a real-time sensor flagging system using PostgreSQL, NATS, Tornado, and AngularJS to support
+                operational monitoring.</li>
+              <li>Contributed to an in-house visitor management system with client and admin interfaces using Next.js,
+                TypeScript, FastAPI, and PostgreSQL.</li>
+              <li>Implemented reporting capabilities in telescope operator software used for operational workflows.</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Data and infrastructure</h4>
+            <ul class="points">
+              <li>Improved telescope sensor archive performance by implementing a two-tier architecture for short- and
+                long-term data storage and retrieval.</li>
+              <li>Containerised legacy applications and supported CI/CD setup using Jenkins, GitLab, and GitHub Actions.
+              </li>
+              <li>Contributed to an OpenStack-based private cloud as part of an internal innovation challenge.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+      <div class="earlier">
+        <article class="job">
+          <h3>Junior RF Technician</h3>
+          <p class="org">SARAO</p>
+          <p class="when">January 2018 to December 2020, Cape Town</p>
+          <p class="blurb">Automation, documentation, test support, and RF system integration work that built a strong
+            systems foundation.</p>
+          <ul class="points">
             <li>Automated RF test equipment workflows and data analysis using Python scripts.</li>
             <li>Authored engineering and system documentation including Design Documents, SRDs, ICDs, IRDs, PBS
               documents, block diagrams, and ATPs.</li>
             <li>Assembled, integrated, and tested radio astronomy receivers and GPS timing reference systems.</li>
-            <li>Characterised RF components, conducted acceptance testing, and performed fault diagnosis and repair.
-            </li>
-            <li class="is-hidden">Managed document revision control and configuration management using SVN and ALIM
-              tools.</li>
-            <li class="is-hidden">Performed RF system simulations using AWR Microwave Office.</li>
-            <li class="is-hidden">Designed PCBs and conducted component-level troubleshooting.</li>
-            <li class="is-hidden">Supported procurement activities and cost-performance analysis for high-value
-              technical items.</li>
+            <li>Characterised RF components, conducted acceptance testing, and performed fault diagnosis and repair.</li>
           </ul>
-          <button class="expand-toggle" type="button" aria-expanded="false">Show all highlights</button>
+          <details>
+            <summary><span class="more">Show 4 more</span><span class="less">Show fewer</span></summary>
+            <ul class="points">
+              <li>Managed document revision control and configuration management using SVN and ALIM tools.</li>
+              <li>Performed RF system simulations using AWR Microwave Office.</li>
+              <li>Designed PCBs and conducted component-level troubleshooting.</li>
+              <li>Supported procurement activities and cost-performance analysis for high-value technical items.</li>
+            </ul>
+          </details>
         </article>
 
-        <article class="job reveal">
-          <div class="job-head">
-            <h3>Electronic Engineering Technician</h3>
-            <span class="job-meta">Jan 2016 — Dec 2016 · Cape Town</span>
-          </div>
-          <p class="job-org">SARAO — South African Radio Astronomy Observatory</p>
-          <p class="job-blurb">Early-career engineering work focused on receiver assembly, test design, and hands-on
-            system verification.</p>
-          <ul class="job-bullets" data-expandable>
+        <article class="job">
+          <h3>Electronic Engineering Technician</h3>
+          <p class="org">SARAO</p>
+          <p class="when">January 2016 to December 2016, Cape Town</p>
+          <p class="blurb">Early-career engineering work focused on receiver assembly, test design, and hands-on system
+            verification.</p>
+          <ul class="points">
             <li>Authored system engineering documentation including Design Documents, SRDs, and ICDs.</li>
             <li>Assembled radio astronomy receiver systems.</li>
             <li>Designed test jig hardware for acceptance testing.</li>
             <li>Performed acceptance testing of electronic circuits.</li>
-            <li class="is-hidden">Integrated and tested GPS timing reference systems.</li>
-            <li class="is-hidden">Designed and assembled RF coaxial cables and related cable assemblies.</li>
-            <li class="is-hidden">Performed receiver system simulations.</li>
           </ul>
-          <button class="expand-toggle" type="button" aria-expanded="false">Show all highlights</button>
+          <details>
+            <summary><span class="more">Show 3 more</span><span class="less">Show fewer</span></summary>
+            <ul class="points">
+              <li>Integrated and tested GPS timing reference systems.</li>
+              <li>Designed and assembled RF coaxial cables and related cable assemblies.</li>
+              <li>Performed receiver system simulations.</li>
+            </ul>
+          </details>
         </article>
       </div>
     </section>
 
-    <!-- Education -->
-    <section class="section shell" id="education">
-      <div class="section-head reveal">
-        <span class="index">03 — Education</span>
-        <h2>Education &amp; awards</h2>
-      </div>
+    <section class="section wrap" id="skills">
+      <h2>Tech stack and tooling</h2>
+      <p class="intro">Hands-on across the stack, from APIs and data systems to user-facing web apps and the
+        infrastructure that ships them.</p>
 
-      <div class="edu-grid">
-        <article class="edu-card reveal">
-          <span class="year">2017 — 2018</span>
-          <h3>B.Tech Electrical Engineering</h3>
-          <p>Durban University of Technology</p>
-          <span class="badge">Cum Laude</span>
-        </article>
-        <article class="edu-card reveal delay-1">
-          <span class="year">2014 — 2016</span>
-          <h3>National Diploma in Electrical Engineering (Light Current)</h3>
-          <p>Durban University of Technology</p>
-          <span class="badge">Cum Laude</span>
-        </article>
-        <article class="edu-card reveal delay-2">
-          <span class="year">2016</span>
-          <h3>Dean's Merit Award</h3>
-          <p>Durban University of Technology</p>
-          <span class="badge">Award</span>
-        </article>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section shell" id="contact">
-      <article class="contact-card reveal">
-        <span class="index" style="font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);">04
-          — Contact</span>
-        <h2>Let's build something together.</h2>
-        <p>I'm open to conversations about full-stack engineering roles and interesting problems. The fastest way to
-          reach me is email.</p>
-        <div class="contact-actions">
-          <a class="button primary" href="mailto:rishadm.ebrahim@gmail.com">rishadm.ebrahim@gmail.com</a>
-          <a class="button" href="https://www.linkedin.com/in/rishad-ebrahim-818b88138" target="_blank"
-            rel="noopener">LinkedIn</a>
+      <div class="stack">
+        <div>
+          <h3>Languages</h3>
+          <div>
+            <ul class="tools">
+              <li>Python</li>
+              <li>C#</li>
+              <li>C++</li>
+              <li>TypeScript</li>
+              <li>JavaScript</li>
+            </ul>
+            <p>Used across backend services, internal tools, desktop applications, and full-stack product work.</p>
+          </div>
         </div>
-      </article>
+        <div>
+          <h3>Web and APIs</h3>
+          <div>
+            <ul class="tools">
+              <li>FastAPI</li>
+              <li>Tornado</li>
+              <li>Angular</li>
+              <li>AngularJS</li>
+              <li>React</li>
+              <li>Next.js</li>
+            </ul>
+            <p>Building APIs, admin surfaces, operational interfaces, and modern web applications.</p>
+          </div>
+        </div>
+        <div>
+          <h3>Data and messaging</h3>
+          <div>
+            <ul class="tools">
+              <li>PostgreSQL</li>
+              <li>MariaDB</li>
+              <li>NATS</li>
+            </ul>
+            <p>Applied in backend services, data-heavy workflows, messaging pipelines, and production support tooling.
+            </p>
+          </div>
+        </div>
+        <div>
+          <h3>Infrastructure and DevOps</h3>
+          <div>
+            <ul class="tools">
+              <li>Docker</li>
+              <li>Kubernetes</li>
+              <li>Jenkins</li>
+              <li>OpenStack</li>
+              <li>GitHub Actions</li>
+              <li>Git</li>
+            </ul>
+            <p>Containerised applications, CI/CD pipelines, and delivery workflows across modern and legacy systems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="education">
+      <h2>Education and awards</h2>
+      <ul class="edu">
+        <li>
+          <span class="years">2017 to 2018</span>
+          <div>
+            <h3>B.Tech Electrical Engineering</h3>
+            <p>Durban University of Technology</p>
+          </div>
+          <span class="honour">Cum laude</span>
+        </li>
+        <li>
+          <span class="years">2014 to 2016</span>
+          <div>
+            <h3>National Diploma in Electrical Engineering (Light Current)</h3>
+            <p>Durban University of Technology</p>
+          </div>
+          <span class="honour">Cum laude</span>
+        </li>
+        <li>
+          <span class="years">2016</span>
+          <div>
+            <h3>Dean’s Merit Award</h3>
+            <p>Durban University of Technology</p>
+          </div>
+        </li>
+      </ul>
     </section>
   </main>
 
-  <footer class="shell">
-    <span>© <span id="year"></span> Rishad Ebrahim · Cape Town, South Africa</span>
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Let’s build something together.</h2>
+      <p class="intro">I’m open to conversations about full-stack engineering roles and interesting problems. The fastest
+        way to reach me is email.</p>
+      <a class="email" href="mailto:rishadm.ebrahim@gmail.com">rishadm.ebrahim@gmail.com</a>
+      <div class="actions">
+        <button class="textlink" type="button" id="copy">Copy email address</button>
+        <a class="textlink" href="https://www.linkedin.com/in/rishad-ebrahim-818b88138" target="_blank"
+          rel="noopener">LinkedIn</a>
+      </div>
+      <p class="foot">© <span id="year">2026</span> Rishad Ebrahim, Cape Town, South Africa</p>
+    </div>
   </footer>
 
   <script>
-    // Theme: respect saved preference, fall back to system
     const root = document.documentElement;
-    const themeIcon = document.getElementById("theme-icon");
-    const savedTheme = localStorage.getItem("theme");
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const $ = (id) => document.getElementById(id);
 
-    const applyTheme = (theme) => {
-      root.setAttribute("data-theme", theme);
-      themeIcon.textContent = theme === "dark" ? "◑" : "◐";
+    /* ---------- Theme ---------- */
+    const setTheme = (theme) => {
+      root.dataset.theme = theme;
+      $("theme").setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
     };
-
-    applyTheme(savedTheme || (systemDark ? "dark" : "light"));
-
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-      localStorage.setItem("theme", next);
+    $("theme").addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      setTheme(next);
+      try { localStorage.setItem("theme", next); } catch { }
     });
+    setTheme(root.dataset.theme);
 
-    // Scroll reveal
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
-    );
+    /* ---------- Print, copy, year ---------- */
+    let closed = [];
+    addEventListener("beforeprint", () => {
+      closed = [...document.querySelectorAll("details:not([open])")];
+      closed.forEach((d) => (d.open = true));
+    });
+    addEventListener("afterprint", () => closed.forEach((d) => (d.open = false)));
+    $("print").addEventListener("click", () => window.print());
 
-    document.querySelectorAll(".reveal").forEach((node) => {
-      if (!node.classList.contains("is-visible")) {
-        observer.observe(node);
+    $("copy").addEventListener("click", async ({ currentTarget: button }) => {
+      try {
+        await navigator.clipboard.writeText("rishadm.ebrahim@gmail.com");
+        button.textContent = "Email address copied";
+      } catch {
+        button.textContent = "Couldn't copy. Select the address above instead";
       }
+      setTimeout(() => (button.textContent = "Copy email address"), 2500);
     });
 
-    // Expandable job bullets
-    document.querySelectorAll(".expand-toggle").forEach((toggle) => {
-      const list = toggle.previousElementSibling;
-      const hidden = list.querySelectorAll("li.is-hidden");
-      if (!hidden.length) {
-        toggle.remove();
-        return;
-      }
-      toggle.addEventListener("click", () => {
-        const expanded = toggle.getAttribute("aria-expanded") === "true";
-        hidden.forEach((li) => li.classList.toggle("is-hidden", expanded));
-        toggle.setAttribute("aria-expanded", String(!expanded));
-        toggle.textContent = expanded ? "Show all highlights" : "Show fewer";
-      });
-    });
-
-    // Print
-    document.getElementById("print-page")?.addEventListener("click", () => window.print());
-
-    // Footer year
-    document.getElementById("year").textContent = new Date().getFullYear();
+    $("year").textContent = new Date().getFullYear();
   </script>
 </body>
 
